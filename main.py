@@ -243,9 +243,12 @@ def main():
     cat(d)
     caption(d)
     img = img.resize((W, H), Image.LANCZOS)
+    assert img.size == (1024, 1024), f"unexpected size {img.size}"
     os.makedirs("/output", exist_ok=True)
     img.save("/output/entry.png", optimize=True)
-    print("wrote /output/entry.png", img.size)
+    size = os.path.getsize("/output/entry.png")
+    assert size <= 1024 * 1024, f"entry.png is {size} bytes, over 1 MiB"
+    print("wrote /output/entry.png", img.size, f"{size} bytes")
 
 
 if __name__ == "__main__":
