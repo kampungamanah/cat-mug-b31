@@ -20,13 +20,15 @@ domestic crime scene.
 
 ## How it works
 
-`main.py` uses Pillow to draw the whole scene with bold shapes and
-thick ink outlines so the gag reads at thumbnail size: cat large on the
-left, tipped mug and spill on the right, one caption. It renders at
-2048x2048 and downsamples with Lanczos for smooth edges, then writes a
-deterministic 1024x1024 PNG to `/output/entry.png` (well under the
-1 MiB gate). No external assets, no network, no randomness — every run
-produces the identical picture.
+The scene was drawn with bold shapes and thick ink outlines so the gag
+reads at thumbnail size: cat large on the left, tipped mug and spill on
+the right, one caption, rendered at 2048x2048 and downsampled for
+smooth edges. The resulting 1024x1024 artwork is committed as
+`artwork.png`. `main.py` is stdlib-only (the grader python has no
+Pillow): it validates the committed `artwork.png` (PNG signature, IHDR
+1024x1024, under the 1 MiB gate) and copies it deterministically to
+`$MAKEFUN_OUTPUT_DIR/entry.png` (default `/output/entry.png`). No
+network, no randomness — every run produces the identical picture.
 
 Run it with:
 
